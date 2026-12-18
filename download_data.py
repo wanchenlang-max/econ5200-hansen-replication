@@ -29,11 +29,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 
-# TODO: set this to your paper's key (castle, card, lee, dw, hansen or abortion).
 # The notebooks read it, so you set it once.
-MY_PAPER = ""
+MY_PAPER = "hansen"
 
 MIXTAPE = "https://raw.githubusercontent.com/scunning1975/mixtape/master"
+HANSEN_VERSION = "6c8ca0fabf4ccf9c43ed43d6e91aa7fe82224cda"
 DEHEJIA = "https://users.nber.org/~rdehejia/data"
 
 PAPERS = {
@@ -61,7 +61,7 @@ PAPERS = {
     "hansen": {
         "paper": "Hansen (2015), punishment and deterrence in drunk driving",
         "design": "regression discontinuity",
-        "files": {"hansen_dwi.dta": f"{MIXTAPE}/hansen_dwi.dta"},
+        "files": {"hansen_dwi.dta": f"https://raw.githubusercontent.com/scunning1975/mixtape/{HANSEN_VERSION}/hansen_dwi.dta"},
     },
     "abortion": {
         "paper": "Donohue & Levitt (2001), legalized abortion and crime",

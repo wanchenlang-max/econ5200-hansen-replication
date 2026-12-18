@@ -12,3 +12,11 @@ venv/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+# Keep private audit notes, test material and working copies off GitHub.
+*.log
+*.tmp
+output/section34/*.docx
+private/
+
+output/plan/
+output/previous_headline.csv

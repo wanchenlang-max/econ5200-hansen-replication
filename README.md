@@ -1,74 +1,79 @@
-# TODO: Replicating Author (Year), "Title of the paper"
+# Hansen (2015) and the two BAC thresholds
 
-> **Template note, delete before you submit.** This is the ECON 5200 replication template.
-> Replace every line that starts with `TODO:`. The grader clones this repository into an
-> empty directory, builds the environment from `requirements.txt` and runs the one command
-> below. The number this README claims must be the number that run produces.
+ECON 5200 Midterm Replication Study · **work in progress**
 
-## The paper and its headline claim
+Benjamin Hansen (2015), “Punishment and Deterrence: Evidence from Drunk Driving.” *American Economic Review* 105(4), 1581–1617. [Article](https://doi.org/10.1257/aer.20130189) · [Course starter in Colab](https://colab.research.google.com/github/RyanPiao/econ5200-student-notebooks/blob/main/5200/replication-starter-hansen2015.ipynb) · [Course repository template](https://github.com/RyanPiao/econ5200-replication-template)
 
-- **Paper:** TODO: full citation (authors, year, title, journal, volume, pages).
-- **Identification strategy:** TODO: difference-in-differences / instrumental variables / regression discontinuity / matching.
-- **Headline claim:** TODO: one sentence, with the number and where it is in the paper (for example, Table 2, column 3).
-- **My replication:** TODO: my number beside theirs, and the gap in percent, as `python reproduce.py` prints it.
+**Status.** This is a working project. The independent positioning, direct replication, headline comparison, manual extension inputs and assigned peer audit are pending. No empirical effect is claimed. Current file counts and software tests are not estimates of deterrence.
 
-## Reproduce the headline table
+## Reproduction
 
-Python 3.11 or newer. From the repository root:
+Use Python 3.12. Open a terminal at the repository root and install once.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+On Windows use `.venv\Scripts\activate` to activate the environment.
+
+The single reproduction command is
+
+```bash
 python reproduce.py
 ```
 
-`python reproduce.py` is the one command. Once `MY_PAPER` is set in `download_data.py`,
-it downloads the data if `data/` does not have it, runs `notebooks/01_positioning_and_replication.ipynb` and then
-`notebooks/02_robustness.ipynb` top to bottom in a fresh kernel, and prints the headline
-table from `output/headline_table.csv`. Executed copies of the notebooks, with their
-outputs, go to `output/executed/`.
+This command downloads and verifies the file, then executes notebooks 01 and 02 in order in separate IPython processes. It prints the current Table 1 from `output/headline_table.csv`. A previous copy is moved aside before execution. The draft stops with status 2 when the table or manual inputs are missing. It still writes the input checks and the planning document. Status 1 means an execution error. Only a completed run should be cited as a replication.
 
-- **Expected runtime:** TODO: minutes on your machine, measured from a clean clone (the empty template runs in under a minute).
+**Timing.** The draft took 10.5 seconds in a clean local clone with Python 3.12, including download and both notebook processes but excluding installation and any pending estimates. The final runtime must be measured after the independent notebook and the manual inputs are complete.
 
-## Data: source and licence
+## Independent work and first manual check
 
-- **Source:** TODO: the URL in `download_data.py` for your paper, and who produced the original data.
-- **Included or downloaded:** TODO: say which, and why.
+Keep the independent work in `notebooks/01_positioning_and_replication.ipynb`. The course template for this notebook has not been edited here. Write the notes, code, comparison table and discrepancy log independently. Use the course starter to perform the first Section 3 exercise manually.
 
-The template downloads by default: `.gitignore` excludes `data/*.dta`, and
-`download_data.py` fetches the files on the first run. Two facts to check before you
-decide:
+After that run, use `python set_up_extensions.py` once to record the original score field, the adjustment fields, the command and its observed result. The command is saved as text. It is never executed. The raw score options are `bac1`, `bac2` or `low_score`. For any renamed or rescaled column, use the name of its corresponding raw field. Supported covariates are `male`, `white`, `acc`, `aged` and `year` entered as numeric columns. A transformed control or restricted sample requires a documented adaptation. Review and commit `settings.json` so a grader needs no interactive input.
 
-- The five files from `scunning1975/mixtape` (castle, card, lee, hansen, abortion) are in a
-  repository under an MIT-style licence that permits copies if its notice is kept. The
-  underlying data were collected by the original authors.
-- The Dehejia-Wahba files on `users.nber.org/~rdehejia` state no licence. Download them;
-  do not commit them.
+Rerun the single command. The generated Word copy is a working document. Transfer only the reviewed extension text and results to your own report. Never overwrite your independent sections. Before release, replace the draft status above with your own claim, table location, estimates, units, gap and investigation. Match every reported number to new output. Confirm the course's requirements for the AI record.
 
-If you decide to include the data, delete the `data/*.dta` line from `.gitignore`, commit
-the files with the licence notice, and say so above.
+## Data and provenance
 
-## Repository map
+The data come from [the versioned Mixtape copy](https://github.com/scunning1975/mixtape/blob/6c8ca0fabf4ccf9c43ed43d6e91aa7fe82224cda/hansen_dwi.dta) of Hansen’s Washington State DUI stop file. There are 214,558 records, 12 columns and 0 missing cells for 1999–2007. These are counts before estimation. Runtime download keeps the provenance visible and avoids redistributing the observations. The verified SHA-256 digest is `08158875811feeac8b4b92604efc1a90f5f2b8181144c2880c0f4fb60743ecd1`.
 
-| Path | What it is |
+## What the checks do
+
+Each estimate in Section 3 uses the robust bias-corrected row of rdrobust with a triangular kernel, a bias fit one order higher and HC1 variance. Windows operate on integer thousandths to avoid floating-point comparisons at score boundaries. The count in each window includes scores with positive kernel weight. Confidence intervals are pointwise. Independent-stop inference cannot account for repeated drivers without identifiers. A discrete score still requires an assumption about the shape between observed readings.
+
+| Exercise | What varies | Evidence to inspect |
+|---|---|---|
+| Two thresholds | Same fixed widths at 0.080 and 0.150 | Whether the two different sanction changes have similar directions and magnitudes |
+| Specification grid | Two orders crossed with three estimation widths | Sign and interval stability across overlapping windows |
+| Donut | Exclude the three nearest score values at each cutoff | Dependence on rounded readings and the cost of extrapolation |
+| Placebo thresholds | 0.050 and 0.110 within regimes | Nearby jumps, with two Holm-adjusted tests |
+| Composition | Four unadjusted outcomes | Observable discontinuities, with four Holm-adjusted tests |
+| Calendar influence | Omit one stop year per fit | Whether one year drives the pooled estimate |
+
+The grid's linear fit at bandwidth 0.020 is the Section 3 reference only. Verify which exercises go beyond the original paper before choosing the final four or more.
+
+## Files
+
+| Path | Role |
 |---|---|
-| `reproduce.py` | The one command: runs the notebooks in name order, prints the headline table |
-| `download_data.py` | Data URLs for the six papers; `python download_data.py --paper card` fetches one into `data/` |
-| `notebooks/01_positioning_and_replication.ipynb` | Sections 1 and 2: positioning notes, the replication, the theirs-vs-mine table, the discrepancy log. **No AI.** |
-| `notebooks/02_robustness.ipynb` | Section 3: four robustness exercises. AI allowed, logged in `ai-appendix.md` |
-| `output/headline_table.csv` | The theirs-vs-mine table, written by notebook 01 |
-| `output/` | Every table and figure the report uses |
-| `report/` | The report PDF |
-| `ai-appendix.md` | P.R.I.M.E. entries and full transcripts for Sections 3 to 6, and the no-AI statement for Sections 1 and 2 |
-| `AUDIT.md` | How to run the peer audit you file on a classmate's repository |
-| `requirements.txt` | Pinned package versions |
+| `requirements.txt`, `.gitignore` | Pinned direct dependencies and exclusions |
+| `download_data.py`, `preflight.py` | Versioned download, file verification and descriptive counts |
+| `reproduce.py`, `run_notebook.py` | Ordered execution, fresh Python processes and saved notebook outputs |
+| `notebooks/01_positioning_and_replication.ipynb` | Unmodified course starter for independent work |
+| `notebooks/02_robustness.ipynb` | Extensions, results and draft generation |
+| `settings.json`, `set_up_extensions.py` | Manual Section 3 record and one-time entry utility |
+| `robustness.py`, `figures.py`, `write_report.py` | Six analyses, interval plots and editable draft |
+| `test_extensions.py` | Synthetic checks. Run with `python test_extensions.py`. No empirical outputs are written. |
+| `report/replication-report-template.docx` | Original course template. Place the reviewed report PDF in this directory. |
+| `output/input_check.txt`, `output/stops_by_year.csv` | Rebuilt file metadata and annual stop counts |
+| `output/executed/`, `output/headline_table.csv` | Generated notebook copies and the student’s independent table |
+| `output/plan/` | Working plan when the manual inputs are absent |
+| `output/section34/` | Six CSV files, three PNG plots and a Word working copy once inputs exist |
+| `AUDIT.md`, `ai-appendix.md` | Peer audit procedure and the AI-use record |
 
-TODO: add a row for every file you add.
+## AI disclosure
 
-## Use of AI
-
-Sections 1 and 2 were completed without AI.
-
-TODO: list the sections where you used AI (from 3, 4, 5 and 6), for what, and point to the
-entries in [`ai-appendix.md`](ai-appendix.md). If you used none, say so.
+AI assistance was used for Sections 3–6 in preparing conditional extension tools, conditional interpretation, an audit outline and repository setup. See [the working appendix](ai-appendix.md). The declaration for Sections 1–2, student evaluation and full student-reviewed transcript remain pending. No audit issue has been filed.

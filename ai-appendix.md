@@ -1,72 +1,20 @@
-# AI Appendix
+# AI appendix — working record
+
+**Incomplete.** This file records the scope of the tools prepared so far. No independent-work declaration has been signed. The full transcript and the student's own evaluation remain to be filed before submission.
 
 ## Sections 1 and 2
 
-Sections 1 and 2 were completed without AI.
+The course notebook 01 is unchanged. The independent analysis, original prose and comparison table are pending. After doing that work, the author must check the course declaration personally and include it with their name and date only if true.
 
-Name: TODO
-Date: TODO
+## Sections 3–6
 
-Using AI in Sections 1 or 2 is an integrity violation. Do not edit the statement above; if it
-is not true, talk to the instructor before you submit.
+Tool — ChatGPT (Codex, GPT-6), December 18, 2026. The user selected Hansen (2015). No prior manual Section 3 result or assigned audit repository was provided.
 
-## How to file an entry
+| Section | Prepared with assistance | Remaining evidence |
+|---|---|---|
+| 3 | Conditional software for matched cutoffs, a specification grid, excluded score cells, placebo cutoffs, composition and year deletions | First manual run, own choices, comparison and independent checks for each exercise retained |
+| 4 | Conditional draft interpretation and limitations | Reconcile the actual outputs with the independent table and revise the judgment |
+| 5 | Audit procedure and issue outline | Actual tests on the assigned repository, assessment, and issue URL |
+| 6 | Template setup, pinned requirements, input verification, run instructions, software tests and Word export | Full fresh run, final timing, verified numerical agreement and record of actual commits |
 
-Sections 3 to 6 allow AI as a documented co-pilot under P.R.I.M.E. File one entry for each
-piece of work you used it on, under the section it belongs to. Paste the full exchange: every
-prompt as you sent it and every reply as it came back, including what you rejected. A summary
-is not a transcript. If you cannot explain a line of what the model gave you, you cannot
-submit it.
-
-If you did not use AI in a section, write "No AI used in this section." under its heading.
-
-Copy this block for each entry:
-
-```
-### Entry: TODO what it was for (for example, Exercise 1, not-yet-treated comparison)
-
-- Model and version: TODO
-- Date: TODO
-
-**[Prep]** TODO: the role you gave the model.
-**[Request]** TODO: what you asked for.
-**[Iterate]** TODO: the constraints you added, and the version-2 prompt.
-**[Mechanism Check]** TODO: what you asked it to explain, and whether the explanation held.
-**[Evaluate]** TODO: how you checked the output against your own data or results.
-
-**Full transcript**
-
-TODO: paste the exchange here, unedited.
-
-**What I changed, and why:** TODO, one line per change.
-```
-
-## Section 3: Robustness
-
-### Exercise 1
-
-TODO
-
-### Exercise 2
-
-TODO
-
-### Exercise 3
-
-TODO
-
-### Exercise 4
-
-TODO
-
-## Section 4: Does the finding hold?
-
-TODO
-
-## Section 5: Peer audit
-
-TODO
-
-## Section 6: Your own repository
-
-TODO
+For each piece of work retained, record Prep, Request, Iterate, Mechanism Check and Evaluate, followed by the full prompt and response, including revisions and rejected suggestions. Record what changed and why. Do not claim an unperformed check or invent a missing exchange. The private working log is separate until its contents have been reviewed for public release.

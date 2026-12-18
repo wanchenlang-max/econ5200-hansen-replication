@@ -1,89 +1,45 @@
-#!/usr/bin/env python3
-"""The one command: run every notebook in notebooks/ in name order, then print the headline table.
-
-    python reproduce.py
-
-Each notebook runs top to bottom in a fresh kernel, from the repository root, with
-the Python that runs this script (so the packages are the ones requirements.txt
-installed). Executed copies, with their outputs, are written to output/executed/.
-The run stops at the first cell that fails and says which notebook it was in.
-
-The headline table is output/headline_table.csv, which notebooks/01 writes.
-"""
-from __future__ import annotations
-
+"""Run both notebooks in order, with a separate Python process for each."""
+import os
+from pathlib import Path
+import subprocess
 import sys
 import time
-from pathlib import Path
-
-import nbformat
 import pandas as pd
-from jupyter_client.kernelspec import KernelSpec
-from jupyter_client.manager import KernelManager
-from nbclient import NotebookClient
-from nbclient.exceptions import CellExecutionError
+from preflight import inspect_file
+from robustness import settings
+from write_report import report
 
 ROOT = Path(__file__).resolve().parent
-NOTEBOOKS = ROOT / "notebooks"
 OUTPUT = ROOT / "output"
 HEADLINE = OUTPUT / "headline_table.csv"
-CELL_TIMEOUT = 1800          # seconds per cell; raise it if one estimation takes longer
 
 
-class ThisPythonKernel(KernelManager):
-    """A kernel that runs on this interpreter, not on whatever 'python3' kernel the machine has registered."""
-
-    @property
-    def kernel_spec(self) -> KernelSpec:
-        return KernelSpec(argv=[sys.executable, "-m", "ipykernel_launcher", "-f", "{connection_file}"],
-                          display_name=f"Python ({sys.executable})", language="python")
-
-
-def run(path: Path) -> None:
-    nb = nbformat.read(path, as_version=4)
-    client = NotebookClient(nb, timeout=CELL_TIMEOUT, kernel_manager_class=ThisPythonKernel,
-                            resources={"metadata": {"path": str(ROOT)}})
-    try:
-        client.execute()
-    finally:
-        out = OUTPUT / "executed" / path.name
-        out.parent.mkdir(parents=True, exist_ok=True)
-        nbformat.write(nb, out)
-
-
-def main() -> None:
-    OUTPUT.mkdir(exist_ok=True)
-    notebooks = sorted(NOTEBOOKS.glob("*.ipynb"))
-    if not notebooks:
-        sys.exit("No notebooks found in notebooks/.")
-    start = time.time()
-    for path in notebooks:
-        t0 = time.time()
-        print(f"running {path.relative_to(ROOT)} ...", flush=True)
-        try:
-            run(path)
-        except CellExecutionError as err:
-            print(f"\nFAILED in {path.relative_to(ROOT)}. The executed copy is in output/executed/.\n")
-            print(err)
-            sys.exit(1)
-        print(f"  done in {time.time() - t0:.0f} s")
-    print(f"\nAll {len(notebooks)} notebooks ran in {time.time() - start:.0f} s.\n")
-
-    if not HEADLINE.exists():
-        print("No headline table yet: output/headline_table.csv does not exist.\n"
-              "Fill the 'theirs vs mine' table in notebooks/01_positioning_and_replication.ipynb;\n"
-              "its last cell writes the file.")
-        return
-    table = pd.read_csv(HEADLINE, index_col=0)
-    if table.empty:
-        print("output/headline_table.csv has no rows yet.\n"
-              "Add one row per replicated number to the 'theirs vs mine' table in\n"
-              "notebooks/01_positioning_and_replication.ipynb: paper_estimate, my_estimate,\n"
-              "and likely_source; gap_pct is computed for you.")
-        return
-    print("Headline table (output/headline_table.csv)\n")
-    with pd.option_context("display.max_colwidth", 60, "display.width", 120):
+def main():
+    start = time.monotonic()
+    inspect_file()
+    if HEADLINE.exists():
+        HEADLINE.replace(OUTPUT / "previous_headline.csv")
+    config = settings()
+    if config is None:
+        report(OUTPUT / "plan")
+    # A failed cell propagates its traceback and stops execution.
+    for name in ("01_positioning_and_replication.ipynb", "02_robustness.ipynb"):
+        print(f"Running {name}", flush=True)
+        subprocess.run([sys.executable, "run_notebook.py", "notebooks/" + name],
+                       cwd=ROOT, check=True, env={**os.environ, "MPLBACKEND": "Agg"})
+    print(f"Elapsed time: {time.monotonic()-start:.1f} seconds")
+    complete = True
+    if config is None:
+        print("DRAFT: manual Section 3 inputs pending. No empirical extension results created.")
+        complete = False
+    if not HEADLINE.exists() or (table := pd.read_csv(HEADLINE, index_col=0)).empty:
+        print("DRAFT: notebook 01 has not produced the independent headline comparison yet.")
+        complete = False
+    else:
         print(table.to_string())
+    if not complete:
+        print("Incomplete draft. Do not submit this run.")
+        sys.exit(2)
 
 
 if __name__ == "__main__":

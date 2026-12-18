@@ -1,48 +1,24 @@
-# The Peer Audit (Section 5, 12 pts)
+# Section 5 peer audit
 
-Repositories go public by Tue 10 Nov, 11:59pm. You are assigned one classmate's repository on
-Thu 12 Nov, never one replicating your own paper. File your audit as a **GitHub issue on their
-repository by Mon 16 Nov, 11:59pm**, then paste the issue's URL in your Canvas submission
-comment. You are graded on the audit you file, not the one you receive.
+Status — awaiting the assigned repository. No audit has been performed or filed.
 
-## 1. Clone it fresh
+Use the assignment announcement to identify the partner. Work on the assigned repository rather than the course template. Review the code and installation instructions before executing anything. Run it in a clean, isolated workspace without secrets.
 
-Use an empty directory, with none of your own files in it.
+## Record the run
 
-```bash
-mkdir ~/audit && cd ~/audit
-git clone https://github.com/THEIR-USERNAME/THEIR-REPO.git
-cd THEIR-REPO
-```
+1. Clone the assigned repository into an empty directory. Save the commit ID from `git rev-parse HEAD`.
+2. Record the OS and Python version. Create a fresh virtual environment and install the requirements exactly as documented.
+3. Run the one command in the partner’s README. Record elapsed time and exit status. Check for undeclared local files, stale outputs and missing packages.
+4. Compare the number, units, sample count and uncertainty in the rebuilt table with the README and report. Keep the actual error if the run fails. Remove private local paths or credentials before sharing anything.
+5. Inspect one choice that could materially change the result. Anchor the question to a specific file or line and explain what comparison could resolve it.
+6. Identify one concrete practice you would adopt and where it would improve your own workflow.
 
-## 2. Build the environment from their `requirements.txt`
+## Issue on the assigned repository
 
-```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+Aim for about 300 words across the three required parts.
 
-Note anything that fails to install, and the Python version you used (`python --version`).
+- **Reproducibility (about 120 words).** Record the tested commit, environment, exact commands and observed outcome. If you tried a fix, distinguish the original run from the repair.
+- **Methodological question (about 120 words).** Identify the choice, the risk to interpretation, and the comparison that would answer the question.
+- **What I will adopt (about 60 words).** Name an observed practice and how you will use it.
 
-## 3. Run the one command their README names
-
-Usually `python reproduce.py`. Time it. Then compare:
-
-- Does it finish? If not, where does it stop, and with what error?
-- Is the headline number it prints the number in their README and their report?
-- Does it need a file that is not in the repository and not downloaded by their code?
-
-## 4. File one GitHub issue, about 300 words
-
-On their repository: *Issues › New issue*. Title it `Peer audit: <your name>`. It must contain
-these three parts, in this order:
-
-1. **Reproducibility:** whether it runs from a clean checkout, and what broke if not.
-2. **Methodological question:** one substantive methodological question.
-3. **What I will adopt:** one thing they did that you will adopt.
-
-For part 1, give the commands you ran and the exact error text, so they can fix it. For part 2,
-ask about a choice that could change the headline number: a sample restriction, a standard
-error, a bandwidth, a control. A courteous audit that finds nothing scores below a rigorous one
-that finds a real problem.
+File the issue on the assigned classmate’s repository. Paste its permanent URL in a Canvas comment. The screenshot lists November 22, 2026 at 11:59 p.m. for the audit. Confirm any revised deadline with the instructor.
