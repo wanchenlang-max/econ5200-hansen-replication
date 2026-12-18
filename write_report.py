@@ -101,7 +101,7 @@ def report(out, t=None, s=None):
     title.italic = False
     title.bold = True
     old[1].runs[0].text = "Working draft    /    ECON 5200 Midterm Replication Study    /    [Name and date]"
-    old[2].runs[0].text = "Repository  [Public URL]         Reproduction command  python reproduce.py"
+    old[2].runs[0].text = "https://github.com/wanchenlang-max/econ5200-hansen-replication\nReproduction command   python reproduce.py"
     for run in old[2].runs[1:]:
         run.text = ""
     old[3].runs[0].text = "Incomplete draft. Replace the template instructions and check every result before submission."
